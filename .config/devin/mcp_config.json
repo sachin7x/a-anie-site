@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "memory": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "env": {
+        "MEMORY_FILE_PATH": "/Users/sachin/.config/devin/devin-memory.json"
+      }
+    },
+    "github": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"]
+    },
+    "local-llm": {
+      "command": "python3",
+      "args": ["/Users/sachin/.devin/mcp/local-models/server.py"]
+    }
+  }
+}
