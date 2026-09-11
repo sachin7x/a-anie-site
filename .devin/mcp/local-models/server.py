@@ -13,9 +13,13 @@ from mcp.server import Server
 from mcp.server.stdio import stdio_server
 from mcp.types import Tool, TextContent
 
+import os
+
 # Configuration
-LOCAL_LLM_BASE_URL = "http://127.0.0.1:8082"
-AUTH_TOKEN = "freecc"
+LOCAL_LLM_BASE_URL = os.environ.get("LOCAL_LLM_BASE_URL") or os.environ.get("ANTHROPIC_BASE_URL") or "http://127.0.0.1:8082"
+AUTH_TOKEN = os.environ.get("LOCAL_LLM_AUTH_TOKEN") or os.environ.get("ANTHROPIC_AUTH_TOKEN")
+if not AUTH_TOKEN:
+    raise SystemExit("LOCAL_LLM_AUTH_TOKEN or ANTHROPIC_AUTH_TOKEN environment variable is required")
 
 # Create MCP server
 server = Server("local-llm")

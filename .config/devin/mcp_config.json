@@ -2,18 +2,30 @@
   "mcpServers": {
     "memory": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-memory"],
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
       "env": {
         "MEMORY_FILE_PATH": "/Users/sachin/.config/devin/devin-memory.json"
       }
     },
     "github": {
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"]
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ]
     },
     "local-llm": {
       "command": "python3",
-      "args": ["/Users/sachin/.devin/mcp/local-models/server.py"]
+      "args": [
+        "/Users/sachin/.devin/mcp/local-models/server.py"
+      ],
+      "env": {
+        "LOCAL_LLM_BASE_URL": "http://127.0.0.1:8082",
+        "LOCAL_LLM_AUTH_TOKEN": "freecc"
+      }
     }
   }
 }
