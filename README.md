@@ -15,6 +15,8 @@ This repository contains the code and documentation for a voice dictation startu
 - **Target Audience**: Students, professionals, writers, individuals with disabilities, and businesses.
 
 ## Setup
+
+For detailed help on each command, use `devin help <command>`.
 For detailed help on each command, use `devin help <command>`.
 For detailed help on each command, use `devin help <command>`.
 For detailed help on each command, use `devin help <command>`.
