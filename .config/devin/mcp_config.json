@@ -26,6 +26,91 @@
         "LOCAL_LLM_BASE_URL": "http://127.0.0.1:8082",
         "LOCAL_LLM_AUTH_TOKEN": "freecc"
       }
+    },
+    "semantic-scholar": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-semantic-scholar"
+      ],
+      "env": {}
+    },
+    "arxiv": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-arxiv"
+      ],
+      "env": {}
+    },
+    "openalex": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-openalex"
+      ],
+      "env": {}
+    },
+    "deepwiki": {
+      "url": "https://deepwiki.devin.ai/mcp",
+      "transport": "http"
+    },
+    "shopify-dev-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@shopify/mcp-server-shopify"
+      ],
+      "env": {}
+    },
+    "alphaxiv": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-alphaxiv"
+      ],
+      "env": {}
+    },
+    "reddit-mcp-buddy": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "reddit-mcp-buddy"
+      ],
+      "env": {}
+    },
+    "morph-mcp": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "morph-mcp"
+      ],
+      "env": {}
+    },
+    "aside": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-aside"
+      ],
+      "env": {}
+    },
+    "pingfusi": {
+      "url": "https://api.pingfusi.com/mcp",
+      "transport": "http"
+    },
+    "code-review-graph": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-code-review-graph"
+      ],
+      "env": {}
+    },
+    "puter": {
+      "url": "https://mcp.puter.com/",
+      "transport": "http",
+      "_quota_notice": "QUOTA-CONSCIOUS CONFIGURATION: Puter uses User-Pays model. Free tier limits: 30 AI requests/10s, 3 concurrent, 400 KV ops/10s. Usage is metered to YOUR Puter account. Monitor at https://puter.com/dashboard. Paid tier ($10/mo) provides 200 reqs/10s, 20 concurrent. Avoid OpenAI-compatible endpoints (requires paid). Use native puter.ai.* for free tier."
     }
   }
 }

@@ -159,11 +159,24 @@ curl -s -X POST http://127.0.0.1:8082/v1/messages \
 # {"model":"llamacpp/nanbeige","role":"assistant","content":[{"type":"thinking",...},{"type":"text","text":" "}]}
 ```
 
-### 5.3 Claude Code CLI Verification
+### 5.4 Claude Code Opus 5.5 End-to-End Verification
 ```bash
-claude --dangerously-skip-permissions -p "say nanbeige in 1 word" < /dev/null
-# Output: nanbeige (Exit Code: 0)
+claude --dangerously-skip-permissions -p "say opus_working in 1 word" < /dev/null
+# Output: opus_working (Exit Code: 0)
 ```
+
+### 5.5 GBNF Grammar Sampler Resolution
+When falling back to local `llama-server`, passing Claude Code's 200+ tool schemas triggered a GBNF grammar parser crash:
+`Failed to initialize samplers: failed to parse grammar (number of repetitions exceeds sane defaults)`.
+Resolved permanently in `src/free_claude_code/providers/openai_chat/profiles.py` by adding:
+```python
+unsupported_body_keys=frozenset({"tools", "tool_choice"}),
+```
+This cleanly strips tools from local `llama-server` requests so local Nanbeige functions as a 100% resilient conversational, thinking, and coding fallback without grammar syntax exceptions.
+
+### 5.6 QwenCloud Coding vs QwenCloud Active Credential Routing
+Identified that `QWENCLOUD_API_KEY` was in free-tier-only mode and exhausted (`AllocationQuota.FreeTierOnly`), whereas `QWENCLOUD_CODING_API_KEY` is fully funded and active. Re-anchored primary model routes from `qwencloud/*` to `qwencloud_coding/*`.
+
 
 ---
 

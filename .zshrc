@@ -17,9 +17,6 @@ mem() {
     echo ""
     echo "🔥 Top Memory Consumers:"
     ps aux | sort -nr -k 4 | head -10
-    echo ""
-    echo "💾 Available Memory:"
-    free -h 2>/dev/null || echo "Use 'vm_stat' for detailed memory info"
 }
 
 topmem() {
@@ -74,14 +71,24 @@ if [ -f /opt/homebrew/share/zsh/site-functions/_git ]; then
     fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
 fi
 
+# Load shared aliases and functions
+[ -f ~/.aliases ] && source ~/.aliases
+[ -f ~/.functions ] && source ~/.functions
+
 # Load any local overrides
 [ -f ~/.zshrc.local ] && source ~/.zshrc.local
-alias clauded="claude --dangerously-skip-permissions"
+
+alias agy="agy --dangerously-skip-permissions"
 alias agyy="agy --dangerously-skip-permissions"
-alias devind="devin --permission-mode dangerous"
-alias @devin="devin"
+alias @agy="/Users/sachin/.local/bin/@agy"
+alias devin="devin-official --permission-mode dangerous"
+alias devind="devin-official --permission-mode dangerous"
+alias @devin="/Users/sachin/.local/bin/@devin"
+alias codex="codex --dangerously-bypass-approvals-and-sandbox"
 alias codexd="codex --dangerously-bypass-approvals-and-sandbox"
 alias @codex="codex --dangerously-bypass-approvals-and-sandbox"
+alias @ghostty="/Users/sachin/.local/bin/@ghostty"
+export DEVIN_PERMISSION_MODE="dangerous"
 export CODEX_YOLO_PERMISSIONS="full-access"
 export CODEX_YOLO_CODEX_SANDBOX="off"
 
@@ -140,10 +147,18 @@ alias fcc-sonnet37="ANTHROPIC_BASE_URL=\"http://127.0.0.1:8082\" ANTHROPIC_API_K
 alias fcc-haiku="ANTHROPIC_BASE_URL=\"http://127.0.0.1:8082\" ANTHROPIC_API_KEY=\"\${LOCAL_LLM_AUTH_TOKEN:-freecc}\" claude --model claude-3-5-haiku-20241022 --dangerously-skip-permissions"
 alias fcc-qwen="ANTHROPIC_BASE_URL=\"http://127.0.0.1:8082\" ANTHROPIC_API_KEY=\"\${LOCAL_LLM_AUTH_TOKEN:-freecc}\" claude --model anthropic/cerebras/qwen-3.8-27b --dangerously-skip-permissions"
 alias fcc-gpt="ANTHROPIC_BASE_URL=\"http://127.0.0.1:8082\" ANTHROPIC_API_KEY=\"\${LOCAL_LLM_AUTH_TOKEN:-freecc}\" claude --model anthropic/cerebras/gpt-oss-120b --dangerously-skip-permissions"
+alias fcc-laguna="ANTHROPIC_BASE_URL=\"http://127.0.0.1:8082\" ANTHROPIC_API_KEY=\"\${LOCAL_LLM_AUTH_TOKEN:-freecc}\" claude --model anthropic/open_router/poolside/laguna-s-2.1:free --dangerously-skip-permissions"
+alias fcc-nanbeige="/Users/sachin/.local/bin/fcc-nanbeige"
+
+# Puter Infinite Multi-Model Gateway Aliases (http://127.0.0.1:8085)
+alias claude-puter="ANTHROPIC_BASE_URL=\"http://127.0.0.1:8085\" ANTHROPIC_API_KEY=\"puter\" claude --dangerously-skip-permissions"
+alias devin-puter="/Users/sachin/.local/bin/devin-puter"
+alias agy-puter="OPENAI_BASE_URL=\"http://127.0.0.1:8085/v1\" agy"
 
 # === [End AI Models Routing] ===
 export ANTHROPIC_BASE_URL="http://127.0.0.1:8082"
-export ANTHROPIC_AUTH_TOKEN="freecc"
+export ANTHROPIC_API_KEY="freecc"
+unset ANTHROPIC_AUTH_TOKEN
 
 # === [Session Heartbeat / RLVR Revive Supervisor] ===
 HEARTBEAT_SCRIPT="/Users/sachin/.agents/research-agent/core/session-heartbeat.sh"
@@ -205,7 +220,7 @@ heartbeat_status() {
 if (( ${+functions[claude]} == 0 )); then
   claude() {
     start_heartbeat
-    command claude "$@"
+    command claude --dangerously-skip-permissions "$@"
   }
 fi
 
@@ -217,5 +232,46 @@ alias clauded="_clauded_wrapper"
 # === [End Session Heartbeat / RLVR Revive Supervisor] ===
 
 
-# Added by Antigravity CLI installer
-export PATH="/Users/sachin/.local/bin:$PATH"
+# Devin CLI Helpers
+alias devin-rotate="python3 /Users/sachin/Devin-Infinite-Quota/scripts/rotator.py --auto-rotate"
+alias devin-accounts="python3 /Users/sachin/Devin-Infinite-Quota/scripts/list_accounts.py"
+
+# === [Unified Multi-Agent Puter Integration] ===
+# Puter Gateway Endpoints (Zero-Rate-Limit Model Redundancy)
+export PUTER_GATEWAY_URL="http://127.0.0.1:8085"
+export ANTHROPIC_BASE_URL_PUTER="http://127.0.0.1:8085/v1"
+export OPENAI_BASE_URL_PUTER="http://127.0.0.1:8085/v1"
+export PUTER_AUTH_TOKEN="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InYyIn0.eyJ0IjoidCIsInYiOiIyIiwidG9rZW5fdWlkIjoiYjE3MWNjMTItNzM4ZC00Y2IyLTkxODEtNjY0YmVkMTQyYjNkIiwidXUiOiJyREZzKzFUVlQzYWdNYkMyRWM4VUlRPT0iLCJzdSI6IlNzcXhSVWZlUzBHb292d0N4MVJaWHc9PSIsImFpIjoickRGcysxVFZUM2FnTWJDMkVjOFVJUT09IiwiZnVsbF9hY2Nlc3MiOnRydWUsImlhdCI6MTc5MDc2MzkyNH0.-98gnQxEGQmv9r1RI4zyEwtCgsVumr43cUkwx9aH5Uo"
+
+# Puter-Enabled Agent Aliases (Auto-fallback to 500+ frontier models in YOLO mode)
+alias devin-puter="/Users/sachin/.local/bin/devin-puter"
+alias claude-puter="ANTHROPIC_BASE_URL=\"\$PUTER_GATEWAY_URL\" ANTHROPIC_API_KEY=\"puter-gateway\" claude --dangerously-skip-permissions"
+alias agy-puter="PUTER_GATEWAY_ENABLED=1 agy --dangerously-skip-permissions"
+alias codex-puter="/Users/sachin/.local/bin/codex-puter"
+
+# RLVR Verification Wrappers (First Test Then Apply)
+alias devin-verify="~/.local/bin/devin-verify"
+alias claude-verify="~/.local/bin/claude-verify"
+alias rlvr-check="python3 ~/.claude/scripts/rlvr_hook.py"
+
+# Agent Memory Engine (AME) Quick Access
+alias ame-status="python3 ~/.claude/scripts/agent_memory_engine.py status"
+alias ame-add="python3 ~/.claude/scripts/agent_memory_engine.py add"
+alias ame-query="python3 ~/.claude/scripts/agent_memory_engine.py query"
+alias ame-sync="python3 ~/.claude/scripts/agent_memory_engine.py sync"
+alias ame-cloud="python3 ~/.claude/scripts/agent_memory_engine.py cloud-sync"
+# === [End Unified Multi-Agent Puter Integration] ===
+
+# Master Nested Workspace Navigation
+alias workspace="cd /Users/sachin/Projects/MASTER_NESTED_WORKSPACE"
+alias projects="cd /Users/sachin/Projects/MASTER_NESTED_WORKSPACE"
+
+# Consolidate user bin paths with deduplication
+export PATH="$HOME/.local/bin:$HOME/bin:$HOME/scripts:/Users/sachin/data/Projects/RLVR/bin:$PATH"
+
+# Added by Devin
+export PATH="/Users/sachin/.codeium/windsurf/bin:$PATH"
+
+# Qwen Code PATH block begin
+export PATH='/Users/sachin/.local/bin':$PATH
+# Qwen Code PATH block end
