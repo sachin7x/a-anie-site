@@ -8,16 +8,15 @@
 
   outputs = { self, nixpkgs, darwin }:
     let
-      system = "aarch64-darwin";  # or "x86_64-darwin" if you're on an Intel Mac
+      system = "aarch64-darwin";
       pkgs = import nixpkgs {
         inherit system;
         overlays = [];
       };
-      darwinConfig = import ./configuration.nix {
-        inherit pkgs;
-      };
     in
     {
-      nixosConfigurations.${system}.options = darwinConfig;
+      darwinConfigurations."MacBook-Air.local" = darwin.lib.darwinSystem {
+        modules = [ ./configuration.nix ];
+      };
     };
 }

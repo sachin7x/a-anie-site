@@ -111,6 +111,14 @@
       "url": "https://mcp.puter.com/",
       "transport": "http",
       "_quota_notice": "QUOTA-CONSCIOUS CONFIGURATION: Puter uses User-Pays model. Free tier limits: 30 AI requests/10s, 3 concurrent, 400 KV ops/10s. Usage is metered to YOUR Puter account. Monitor at https://puter.com/dashboard. Paid tier ($10/mo) provides 200 reqs/10s, 20 concurrent. Avoid OpenAI-compatible endpoints (requires paid). Use native puter.ai.* for free tier."
+    },
+    "catch": {
+      "command": "python3",
+      "args": [
+        "/Users/sachin/CATCH/devin_catch_bridge.py",
+        "--mcp"
+      ],
+      "env": {}
     }
   }
 }
