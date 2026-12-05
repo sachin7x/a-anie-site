@@ -8,6 +8,7 @@ fastapi
 uvicorn
 openai
 httpx
+httpx2  # openai 3.x expects httpx2.AsyncClient; plain httpx clashes in Pyright
 pydantic
 prometheus-client
 pyyaml

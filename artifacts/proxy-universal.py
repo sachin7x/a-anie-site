@@ -33,7 +33,11 @@ from datetime import datetime
 from collections import defaultdict
 from pathlib import Path
 
-import httpx
+# openai 3.x types AsyncOpenAI's http_client as httpx2.AsyncClient
+# (openai's renamed httpx fork); plain httpx.AsyncClient is a different
+# type to Pyright, so use httpx2 under the httpx name and keep one
+# client type consistently everywhere below.
+import httpx2 as httpx
 from fastapi import FastAPI, Request, Response, Depends, HTTPException, Header, status
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse, JSONResponse
