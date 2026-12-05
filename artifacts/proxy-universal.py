@@ -512,7 +512,7 @@ async def chat_completions(
                         yield f"data: {chunk.model_dump_json(exclude_none=True)}\n\n"
                     yield "data: [DONE]\n\n"
                 except Exception as e:
-                    logger.error(f"[{request_id}] Stream error: {e}")
+                    logging.getLogger("universal-proxy").error(f"[{request_id}] Stream error: {e}")
                     yield f"data: {json.dumps({'error': str(e)})}\n\n"
                 finally:
                     # Record metrics
