@@ -7,7 +7,11 @@ WORKDIR /app/user_agent
 COPY pyproject.toml uv.lock uv.toml ./
 RUN uv sync --frozen --no-dev --no-install-project
 
-COPY . .
+COPY .
+
+# Create non-root user for security
+RUN useradd --no-create-home --uid 10001 --shell /bin/bash appuser && \
+    chown -R appuser:appuser /app/user_agent
 
 EXPOSE 8088
 
@@ -24,4 +28,5 @@ EXPOSE 8088
 RUN PYTHONDONTWRITEBYTECODE= .venv/bin/python -m compileall -q $(.venv/bin/python -c "import sysconfig as s; print(s.get_paths()['stdlib'], s.get_paths()['purelib'])") || true; \
     PYTHONDONTWRITEBYTECODE= .venv/bin/python -m compileall -q -x '[.]venv' .
 
+USER appuser
 CMD ["/app/user_agent/.venv/bin/python", "main.py"]

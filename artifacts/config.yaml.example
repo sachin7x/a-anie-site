@@ -1,0 +1,157 @@
+# Universal Unquant Proxy Configuration
+#
+# Copy to config.yaml and customize
+#
+# SECURITY: This file may contain secrets. Use environment variable substitution
+# for sensitive values, or restrict file permissions (chmod 600 config.yaml)
+
+# ─── Upstream Configuration ───────────────────────────────────────
+
+upstream_base_url: "https://api.unquant.io/v1"
+upstream_timeout: 300.0          # 5 minutes for long generations
+max_connections: 100             # Connection pool size
+
+# ─── Authentication ────────────────────────────────────────────────
+
+# Auth mode: static | jwt | api_key_db | none
+# - static: Single API key for all requests (config.static_api_key)
+# - jwt: Validate JWT in Authorization header (config.jwt_secret)
+# - api_key_db: Validate API key against loaded database (config.api_keys_file)
+# - none: No authentication (NOT recommended for production)
+auth_mode: "jwt"
+
+# Static API key (used when auth_mode: static)
+# SECURITY: Use environment variable substitution: ${UNQUANT_API_KEY}
+static_api_key: ""
+
+# JWT Configuration (used when auth_mode: jwt)
+# SECURITY: Use environment variable: ${JWT_SECRET}
+jwt_secret: ""
+jwt_algorithm: "HS256"
+
+# API Key Database (used when auth_mode: api_key_db)
+# Path to YAML file mapping key hashes to user metadata
+# Generate with: python -c "import hashlib; print(hashlib.sha256(b'your-key').hexdigest()[:32])"
+api_keys_file: "api_keys.yaml"
+
+# ─── Rate Limiting ────────────────────────────────────────────────
+
+# Default limits (per user, per minute)
+default_rpm: 60                  # Requests per minute
+default_tpm: 100000              # Tokens per minute (estimated)
+default_concurrent: 4            # Concurrent requests
+
+# Burst allowance multiplier (allows short bursts above rate)
+# 1.5 = 50% burst above configured rate
+burst_multiplier: 1.5
+
+# ─── Model Policy ─────────────────────────────────────────────────
+
+# Models allowed by default (can be overridden per-user)
+allowed_models:
+  - "glm-5.3-flash"
+  - "qwen-3.8-flash-next"
+  - "deepseek-v4.1-flash-1017"
+
+# Models explicitly denied (takes precedence over allowed)
+denied_models: []
+
+# Model aliases: client-facing name -> upstream model name
+# Useful for friendly names or version pinning
+model_aliases:
+  # "glm-flash": "glm-5.3-flash"
+  # "qwen-flash": "qwen-3.8-flash-next"
+  # "deepseek-flash": "deepseek-v4.1-flash-1017"
+
+# ─── Logging ──────────────────────────────────────────────────────
+
+log_level: "INFO"                # DEBUG, INFO, WARNING, ERROR
+log_requests: true               # Log request metadata (not full body)
+log_responses: false             # Log response metadata (may contain sensitive data)
+audit_log_file: "audit.log"      # Structured JSON audit log
+
+# ─── CORS ─────────────────────────────────────────────────────────
+
+# Allowed origins for browser clients
+# Use specific origins in production, not "*"
+cors_origins:
+  - "http://localhost:3000"
+  - "http://localhost:8080"
+  - "https://yourdomain.com"
+
+# ─── Metrics ──────────────────────────────────────────────────────
+
+enable_metrics: true
+metrics_path: "/metrics"
+
+# ─── Tier Definitions (referenced by JWT claims or API key DB) ────
+
+# These are defaults; actual limits come from JWT payload or api_keys.yaml
+# tiers:
+#   standard:
+#     rpm: 60
+#     tpm: 100000
+#     concurrent: 4
+#   pro:
+#     rpm: 120
+#     tpm: 200000
+#     concurrent: 8
+#   ultra:
+#     rpm: 300
+#     tpm: 500000
+#     concurrent: 16
+
+# ─── Example: api_keys.yaml ──────────────────────────────────────
+
+# Create api_keys.yaml with this structure:
+#
+# # Format: key_hash (sha256 first 32 chars) -> user metadata
+# "a1b2c3d4e5f6...":
+#   user_id: "user_001"
+#   email: "alice@example.com"
+#   tier: "pro"
+#   allowed_models:
+#     - "glm-5.3-flash"
+#     - "qwen-3.8-flash-next"
+#   rate_limit:
+#     rpm: 120
+#     tpm: 200000
+#     concurrent: 8
+#
+# "f6e5d4c3b2a1...":
+#   user_id: "user_002"
+#   email: "bob@example.com"
+#   tier: "standard"
+#   allowed_models:
+#     - "glm-5.3-flash"
+#   rate_limit:
+#     rpm: 60
+#     tpm: 100000
+#     concurrent: 4
+
+# ─── Environment Variable Substitution ────────────────────────────
+
+# All string values support ${VAR_NAME} substitution:
+#
+# static_api_key: "${UNQUANT_API_KEY}"
+# jwt_secret: "${JWT_SECRET}"
+# audit_log_file: "${LOG_DIR}/audit.log"
+#
+# Set in shell before starting:
+# export UNQUANT_API_KEY=sk-...
+# export JWT_SECRET=super-secret-change-me
+# export LOG_DIR=/var/log/unquant-proxy
+
+# ─── Production Checklist ─────────────────────────────────────────
+
+# ☐ Set auth_mode to "jwt" or "api_key_db" (not "static" or "none")
+# ☐ Generate strong JWT_SECRET (32+ random bytes)
+# ☐ Restrict cors_origins to your actual domains
+# ☐ Set log_level to "WARNING" or "ERROR"
+# ☐ Configure log rotation for audit.log
+# ☐ Use reverse proxy (nginx, Caddy) for TLS termination
+# ☐ Set up monitoring on /metrics endpoint
+# ☐ Configure api_keys.yaml with hashed keys only
+# ☐ Test rate limiting under load
+# ☐ Verify streaming works through proxy
+# ☐ Document key rotation procedure

@@ -241,7 +241,7 @@ alias devin-accounts="python3 /Users/sachin/Devin-Infinite-Quota/scripts/list_ac
 export PUTER_GATEWAY_URL="http://127.0.0.1:8085"
 export ANTHROPIC_BASE_URL_PUTER="http://127.0.0.1:8085/v1"
 export OPENAI_BASE_URL_PUTER="http://127.0.0.1:8085/v1"
-export PUTER_AUTH_TOKEN="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6InYyIn0.eyJ0IjoidCIsInYiOiIyIiwidG9rZW5fdWlkIjoiYjE3MWNjMTItNzM4ZC00Y2IyLTkxODEtNjY0YmVkMTQyYjNkIiwidXUiOiJyREZzKzFUVlQzYWdNYkMyRWM4VUlRPT0iLCJzdSI6IlNzcXhSVWZlUzBHb292d0N4MVJaWHc9PSIsImFpIjoickRGcysxVFZUM2FnTWJDMkVjOFVJUT09IiwiZnVsbF9hY2Nlc3MiOnRydWUsImlhdCI6MTc5MDc2MzkyNH0.-98gnQxEGQmv9r1RI4zyEwtCgsVumr43cUkwx9aH5Uo"
+# export PUTER_AUTH_TOKEN="<SET_IN_ENV_OR_SECRETS_MANAGER>"
 
 # Puter-Enabled Agent Aliases (Auto-fallback to 500+ frontier models in YOLO mode)
 alias devin-puter="/Users/sachin/.local/bin/devin-puter"
