@@ -1,2 +1,15 @@
 argcomplete==3.7.2
 rich==15.0.0
+
+# Proxy dependencies (imports used by artifacts/proxy-universal.py and
+# artifacts/proxy-openwebui.py; previously only listed in their docstrings,
+# so the project venv never had them installed)
+fastapi
+uvicorn
+openai
+httpx
+pydantic
+prometheus-client
+pyyaml
+pyjwt
+python-dotenv

@@ -149,7 +149,10 @@ class AppState:
         self.api_keys: Dict[str, Dict] = {}  # key_hash -> {user_id, tier, allowed_models}
         self.start_time = time.time()
 
-app_state: Optional[AppState] = None
+# Initialized with a default config at import time; lifespan() replaces it
+# with the config from config.yaml before serving any request. It is never
+# None, so handlers can use app_state directly without None checks.
+app_state: AppState = AppState(ProxyConfig())
 
 # ─── Logging ─────────────────────────────────────────────────────
 
@@ -229,8 +232,8 @@ async def authenticate(
     if config.auth_mode == "jwt":
         if not api_key:
             raise HTTPException(401, "Missing JWT")
+        import jwt as pyjwt
         try:
-            import jwt as pyjwt
             payload = pyjwt.decode(api_key, config.jwt_secret, algorithms=[config.jwt_algorithm])
             user_id = payload.get("sub", "unknown")
             return {
@@ -365,7 +368,8 @@ async def lifespan(app: FastAPI):
     yield
 
     # Shutdown
-    await app_state.http_client.aclose()
+    if app_state.http_client is not None:
+        await app_state.http_client.aclose()
     logger.info("Proxy shutdown complete")
 
 # ─── App ─────────────────────────────────────────────────────────
