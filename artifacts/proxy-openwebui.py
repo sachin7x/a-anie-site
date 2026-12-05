@@ -40,6 +40,9 @@ load_dotenv()
 
 # ─── Configuration ────────────────────────────────────────────────
 
+# CORS origins - set via env var CORS_ORIGINS (comma-separated) or default to localhost
+CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+
 @dataclass
 class UserConfig:
     """Per-user configuration (in production, load from DB)"""
@@ -255,7 +258,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],  # Configure for your deployment
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],

@@ -15,6 +15,7 @@ const fetch = require('node-fetch');
 const cors = require('cors');
 const csrf = require('csurf');
 const helmet = require('helmet');
+const cookieParser = require('cookie-parser');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -55,6 +56,9 @@ app.use(cors({
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 
+// csurf with cookie tokens requires cookie-parser
+app.use(cookieParser());
+
 // CSRF protection
 const csrfProtection = csrf({
   cookie: {
@@ -63,7 +67,9 @@ const csrfProtection = csrf({
     sameSite: 'strict',
   },
 });
-app.use(csrfProtection);
+// SillyTavern API clients don't send CSRF tokens — apply CSRF only to
+// browser-facing routes, not the proxied /v1/* API paths.
+app.use((req, res, next) => (req.path.startsWith('/v1/') ? next() : csrfProtection(req, res, next)));
 
 app.use(express.json({ limit: '50mb' })); // Large requests (base64 images)
 

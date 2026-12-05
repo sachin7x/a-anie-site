@@ -43,6 +43,9 @@ from prometheus_client import Counter, Histogram, Gauge, generate_latest, CONTEN
 
 # ─── Configuration ────────────────────────────────────────────────
 
+# CORS origins - set via env var CORS_ORIGINS (comma-separated) or default to localhost
+CORS_ORIGINS = os.getenv("CORS_ORIGINS", "http://localhost:3000,http://127.0.0.1:3000").split(",")
+
 @dataclass
 class ProxyConfig:
     # Upstream
@@ -76,8 +79,8 @@ class ProxyConfig:
     log_responses: bool = False  # May contain sensitive data
     audit_log_file: str = "audit.log"
 
-    # CORS
-    cors_origins: List[str] = field(default_factory=lambda: ["*"])
+    # CORS (must match the allow_origins used by the CORSMiddleware below)
+    cors_origins: List[str] = field(default_factory=lambda: ["http://localhost:3000", "http://127.0.0.1:3000"])
 
     # Metrics
     enable_metrics: bool = True
@@ -375,7 +378,7 @@ app = FastAPI(
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],  # Configure for your deployment
+    allow_origins=CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Authorization", "Content-Type"],

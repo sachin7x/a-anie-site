@@ -17,12 +17,6 @@ This repository contains the code and documentation for a voice dictation startu
 ## Setup
 
 For detailed help on each command, use `devin help <command>`.
-For detailed help on each command, use `devin help <command>`.
-For detailed help on each command, use `devin help <command>`.
-For detailed help on each command, use `devin help <command>`.
- For detailed help on each command, use `devin help <command>`.
-
-For detailed help on each command, use `devin help <command>`.
 
 1. Clone the repository.
 2. Set up a virtual environment.

@@ -34,3 +34,6 @@ dist/
 **/.claude/settings.local.json
 .worktrees/
 .worktrees/
+
+# Python virtual environments
+.venv
